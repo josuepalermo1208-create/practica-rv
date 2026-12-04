@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Experiencia RA | ISC</title>
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script><script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
+<style>*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent!important;font-family:system-ui,Arial,sans-serif}#arjs-video{position:fixed!important;z-index:0!important}a-scene{position:fixed!important;inset:0;z-index:1!important;background:transparent!important}.a-canvas,canvas.a-canvas{background:transparent!important}.hud{position:fixed;z-index:99999;pointer-events:none;left:16px;top:16px;max-width:490px;display:flex;gap:12px;align-items:flex-start}.panel{background:#061a30e8;border:1px solid #71dfff67;border-radius:16px;box-shadow:0 10px 40px #0007;padding:15px 18px;color:#f5fbff;backdrop-filter:blur(11px)}.panel h1{font-size:18px;margin:0 0 5px}.panel p{font-size:12px;color:#d2e5f2;line-height:1.55;margin:0}.nav{pointer-events:auto;position:fixed;z-index:99999;top:18px;right:18px;color:#fff;text-decoration:none;background:#081c37ed;padding:12px 16px;border:1px solid #7d99ad;border-radius:11px}.footer{position:fixed;z-index:99999;left:50%;bottom:22px;transform:translateX(-50%);background:#061a30ee;padding:12px 18px;border-radius:100px;color:white;border:1px solid #6ad5ff88;max-width:96vw;text-align:center;font-size:13px;white-space:normal;pointer-events:none}.footer strong{color:#68edfd}.ref{position:fixed;z-index:99999;right:16px;top:87px;pointer-events:auto;background:#031a30de;border-radius:10px;padding:8px;color:#fff;font-size:11px;text-align:center}.ref img{width:74px;height:74px;display:block;border-radius:3px;margin:0 auto 6px}.ref a{color:#b2f2ff;text-decoration:none}.warn{display:none;position:fixed;z-index:99999;top:35%;left:10%;right:10%;padding:20px;background:#4e1c24ed;color:white;border-radius:12px}@media(max-width:600px){.hud{right:115px}.panel{padding:10px}.panel h1{font-size:14px}.panel p{font-size:10px}.ref{top:116px}.ref img{width:60px;height:60px}.nav{top:12px;right:12px;padding:9px;font-size:12px}.footer{bottom:22px;font-size:11px;padding:10px}}</style></head>
+<body><div class="hud"><div class="panel"><h1>✦ ISC · Realidad Aumentada</h1><p>Permite la cámara y enfoca la <b>fotografía enmarcada</b>. Aparecerá una animación del logo ISC encima del marcador.</p></div></div><a class="nav" href="index.html">← Inicio</a><div class="ref"><a href="marcador.html"><img src="assets/marcador_foto.png" alt="Marcador ISC">Ver / imprimir<br>marcador</a></div>
+<div id="estado" class="footer">Buscando marcador ISC… <strong>Muestra el marco completo</strong></div><div id="aviso" class="warn">La cámara no se inició. Revisa los permisos del navegador y utiliza http://localhost:8000/ra.html.</div>
+<a-scene embedded vr-mode-ui="enabled: false" renderer="logarithmicDepthBuffer: true; colorManagement: true; antialias: true; alpha: true" arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; patternRatio: 0.68; maxDetectionRate: 30;">
+ <a-assets><img id="logo-foto" src="assets/logo_isc_animado.png"></a-assets>
+ <a-marker id="isc-foto" type="pattern" url="targets/isc_foto.patt" emitevents="true" smooth="true" smooth-count="6" smooth-tolerance="0.01" smooth-threshold="3">
+
+   <a-entity class="holograma" position="0 0.08 0" scale="0.01 0.01 0.01" animation__entrada="property: scale; startEvents: mostrar-logo; from: 0.01 0.01 0.01; to: 1 1 1; dur: 950; easing: easeOutElastic">
+     <a-cylinder position="0 0.022 0" radius="0.68" height="0.035" color="#0b66a6" material="opacity:0.58;transparent:true"></a-cylinder>
+     <a-ring position="0 0.048 0" rotation="-90 0 0" radius-inner="0.57" radius-outer="0.60" color="#58e9ff" material="shader: flat; opacity: 0.85; transparent: true" animation="property: rotation; to: -90 0 360; loop: true; dur: 9800; easing: linear"></a-ring>
+     <a-ring position="0 0.051 0" rotation="-90 0 0" radius-inner="0.45" radius-outer="0.47" color="#aedcff" material="shader: flat; opacity: 0.65; transparent: true"></a-ring>
+     <a-entity position="0 0.3 0" animation="property: position; to: 0 0.44 0; dir: alternate; dur: 1650; loop: true; easing: easeInOutSine">
+       <a-plane src="#logo-foto" position="0 0.13 0" width="1.05" height="0.42" material="transparent: true; alphaTest: 0.02; side: double; shader: flat" animation="property: rotation; to: 0 360 0; dur: 13000; loop: true; easing: linear"></a-plane>
+       <a-text value="INGENIERIA EN SISTEMAS" color="#e7f9ff" align="center" width="2.6" position="0 -0.15 0.08" side="double" scale="0.62 0.62 0.62"></a-text>
+       <a-text value="COMPUTACIONALES" color="#64eaff" align="center" width="3.0" position="0 -0.25 0.08" side="double" scale="0.56 0.56 0.56"></a-text>
+     </a-entity>
+     <a-sphere position="0.65 0.18 0" radius="0.047" color="#4ddcff" material="emissive:#25c8ff;emissiveIntensity:0.8" animation="property: position; to: -0.65 0.18 0; dir: alternate; dur: 3300; loop:true; easing:easeInOutSine"></a-sphere>
+     <a-sphere position="-0.3 0.18 0.52" radius="0.029" color="#aaf1ff" animation="property: position; to: 0.3 0.35 -0.5; dir: alternate; dur: 2500; loop:true"></a-sphere>
+   </a-entity>
+ </a-marker>
+ <a-marker id="isc-letrero" type="pattern" url="targets/isc_letrero.patt" emitevents="true" smooth="true" smooth-count="6" smooth-tolerance="0.01" smooth-threshold="3">
+
+   <a-entity class="holograma" position="0 0.08 0" scale="0.01 0.01 0.01" animation__entrada="property: scale; startEvents: mostrar-logo; from: 0.01 0.01 0.01; to: 1 1 1; dur: 950; easing: easeOutElastic">
+     <a-cylinder position="0 0.022 0" radius="0.68" height="0.035" color="#0b66a6" material="opacity:0.58;transparent:true"></a-cylinder>
+     <a-ring position="0 0.048 0" rotation="-90 0 0" radius-inner="0.57" radius-outer="0.60" color="#58e9ff" material="shader: flat; opacity: 0.85; transparent: true" animation="property: rotation; to: -90 0 360; loop: true; dur: 9800; easing: linear"></a-ring>
+     <a-ring position="0 0.051 0" rotation="-90 0 0" radius-inner="0.45" radius-outer="0.47" color="#aedcff" material="shader: flat; opacity: 0.65; transparent: true"></a-ring>
+     <a-entity position="0 0.3 0" animation="property: position; to: 0 0.44 0; dir: alternate; dur: 1650; loop: true; easing: easeInOutSine">
+       <a-plane src="#logo-foto" position="0 0.13 0" width="1.05" height="0.42" material="transparent: true; alphaTest: 0.02; side: double; shader: flat" animation="property: rotation; to: 0 360 0; dur: 13000; loop: true; easing: linear"></a-plane>
+       <a-text value="INGENIERIA EN SISTEMAS" color="#e7f9ff" align="center" width="2.6" position="0 -0.15 0.08" side="double" scale="0.62 0.62 0.62"></a-text>
+       <a-text value="COMPUTACIONALES" color="#64eaff" align="center" width="3.0" position="0 -0.25 0.08" side="double" scale="0.56 0.56 0.56"></a-text>
+     </a-entity>
+     <a-sphere position="0.65 0.18 0" radius="0.047" color="#4ddcff" material="emissive:#25c8ff;emissiveIntensity:0.8" animation="property: position; to: -0.65 0.18 0; dir: alternate; dur: 3300; loop:true; easing:easeInOutSine"></a-sphere>
+     <a-sphere position="-0.3 0.18 0.52" radius="0.029" color="#aaf1ff" animation="property: position; to: 0.3 0.35 -0.5; dir: alternate; dur: 2500; loop:true"></a-sphere>
+   </a-entity>
+ </a-marker>
+ <a-entity camera></a-entity>
+</a-scene>
+<script>
+(function(){const status=document.getElementById('estado');const targets=[['isc-foto','Fotografía completa'],['isc-letrero','Letrero ampliado']];let seeing=new Set();for(const [id,nombre] of targets){const marker=document.getElementById(id);marker.addEventListener('markerFound',()=>{seeing.add(id);status.innerHTML='✓ Marcador <strong>'+nombre+'</strong> detectado · Logo animado';for(const logo of marker.querySelectorAll('.holograma'))logo.emit('mostrar-logo');});marker.addEventListener('markerLost',()=>{seeing.delete(id);if(seeing.size===0)status.innerHTML='Buscando marcador ISC… <strong>Enfoca el marco completo</strong>';});}
+window.addEventListener('error',e=>{console.warn('ISC RA:',e.message)});
+setTimeout(()=>{const v=document.getElementById('arjs-video');if(!v||v.readyState===0){const aviso=document.getElementById('aviso');aviso.style.display='block';aviso.addEventListener('click',()=>aviso.style.display='none');}},12000);
+})();
+</script></body></html>

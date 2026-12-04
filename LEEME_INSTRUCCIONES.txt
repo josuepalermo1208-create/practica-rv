@@ -1,0 +1,45 @@
+ISC - REALIDAD AUMENTADA | Proyecto listo para VS Code
+=========================================================
+
+1. Descomprime el archivo ZIP.
+2. Abre la carpeta ISC_Realidad_Aumentada en VS Code.
+3. Haz doble clic sobre iniciar_windows.bat (necesitas Python instalado).
+4. Abre http://localhost:8000 si el navegador no se abre automaticamente.
+5. Entra a VER / IMPRIMIR MARCADOR e imprime una de las dos versiones.
+   Tambien puedes mostrarla en OTRO dispositivo con la pantalla brillante.
+6. Entra a INICIAR EXPERIENCIA RA, autoriza la camara.
+7. Enfoca TODA la imagen CON SU BORDE NEGRO, desde unos 20-40 cm
+   (ajusta la distancia) y veras el logo ISC animado.
+
+IMPORTANTE
+- Este proyecto reconoce fotografias enmarcadas como marcadores
+  personalizados de AR.js. LA FOTO ORIGINAL SIN MARCO NO ES EL MARCADOR.
+  Si no hay borde, no hay deteccion fiable.
+- Se incluyen dos marcadores distintos: fotografia completa y letrero ampliado.
+  El modo RA reconoce ambos automaticamente.
+- Necesitas conexion a Internet para cargar A-Frame y AR.js.
+- Para evitar reflejos, usa un marcador impreso en papel mate y luz uniforme.
+- En Chrome/Edge/Brave verifica permisos de camara para localhost.
+- Si usas celular para ejecutar RA, localhost en ese celular no apunta a la PC;
+  sirve mediante HTTPS o un servidor seguro configurado para el movil.
+- Una vez iniciado el .bat, NO CIERRES la ventana de comandos mientras uses RA.
+- Si el puerto 8000 esta ocupado, cierra otro programa o servidor que lo use.
+
+ARCHIVOS
+index.html                   Pantalla principal
+ra.html                      Camara, deteccion de fotos enmarcadas, holograma ISC
+marcador.html                Marcadores para imprimir y mostrar
+estilos.css                  Estilo de la pantalla principal
+assets/foto_original.jpg     Foto enviada por el usuario
+assets/marcador_foto.png     Marcador de fotografia completa (con marco)
+assets/marcador_letrero.png  Marcador de acercamiento (con marco)
+assets/logo_isc_animado.png  Recreacion digital de las letras ISC para la animacion
+targets/isc_foto.patt        Datos de reconocimiento AR.js del primer marcador
+targets/isc_letrero.patt     Datos de reconocimiento AR.js del segundo marcador
+iniciar_windows.bat         Servidor Python local en Windows
+
+TECNOLOGIA
+HTML5, CSS3, JavaScript, A-Frame, AR.js para seguimiento de patrones,
+Python solo como servidor local (no es un modelo IA entrenado).
+
+La fotografia proviene de la imagen que compartiste para esta practica.
